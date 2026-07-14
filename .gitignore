@@ -1,0 +1,16 @@
+# Ignore raw data files
+archive/
+*.csv
+*.xlsx
+*.zip
+
+# Ignore local project log (Not for GitHub)
+docs/project_log.md
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore environment files
+.env
+__pycache__/

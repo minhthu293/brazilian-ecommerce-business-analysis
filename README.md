@@ -18,3 +18,23 @@ The dataset consists of 9 core tables that are highly interconnected:
 7. **olist_order_reviews_dataset**: Customer reviews and satisfaction scores for orders.
 8. **olist_geolocation_dataset**: Geographical coordinates mapped to zip codes.
 9. **product_category_name_translation**: Translates product categories from Portuguese to English.
+
+---
+
+## Phase 2: Data Cleaning
+In this phase, raw CSV files were imported into a staging environment for rigorous quality checks using SQL:
+- **Null Value Treatment**: Investigated missing values in order timestamps, distinguishing between true missing data (`NULL`) and empty strings (`''`). This revealed the natural drop-off in the delivery funnel (e.g., shipped vs. delivered).
+- **Duplicate Checks**: Validated the strict uniqueness of Primary Keys (e.g., `order_id`).
+- **Data Inconsistency**: Analyzed the distribution of `order_status` to ensure only valid, completed transactions are used for downstream financial calculations.
+
+*Code Reference: [01_data_cleaning.sql](sql/01_data_cleaning.sql)*
+
+---
+
+## Phase 3: Database Design (Schema)
+After cleaning, a robust relational database schema was designed in PostgreSQL to ensure data integrity and query optimization:
+- **Data Type Optimization**: Enforced correct data types, such as mapping dates to `TIMESTAMP` and converting zero-leading Brazilian zip codes to `VARCHAR(10)` instead of integers. Optimized 32-character Hexadecimal UUIDs as `VARCHAR(32)`.
+- **Constraint Enforcement**: Defined Primary Keys for all tables. For junction tables like `order_items`, implemented a **Composite Primary Key** (`order_id`, `order_item_id`) to prevent duplicate entry errors.
+- **Relational Integrity**: Established Foreign Key (`FK`) relationships to connect `orders`, `customers`, `products`, and `sellers`, paving the way for complex JOIN operations.
+
+*Code Reference: [02_database_schema.sql](sql/02_database_schema.sql)*

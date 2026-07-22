@@ -1,6 +1,6 @@
 /*
 ===============================================================================
-PHASE 5: ADVANCED BUSINESS ANALYSIS (CUSTOMER BEHAVIOR)
+PHASE 6: CUSTOMER BEHAVIOR ANALYSIS
 Project: Brazilian E-Commerce Business Analysis
 RDBMS: PostgreSQL
 ===============================================================================

@@ -1,25 +1,91 @@
 # Brazilian E-Commerce Business Analytics (Olist Dataset)
 
-## Project Overview
-This project analyzes the real-world dataset of Olist, the largest department store in Brazilian marketplaces.
-The goal is to analyze business aspects (Sales, Customers, Sellers, Delivery) to derive actionable insights and strategic recommendations.
+## Business Problem (Project Overview)
+Olist, one of Brazil's largest e-commerce marketplaces, connects thousands of sellers and customers nationwide. Business stakeholders require data-driven insights into sales performance, customer purchasing behavior, and logistics efficiency to improve profitability and customer satisfaction.
+
+This project builds a robust relational database in PostgreSQL and applies advanced SQL analytics to transform raw transactional data into actionable business insights.
+
+## Project Highlights
+- **Designed a relational database** across 9 interconnected tables to ensure data integrity.
+- **Analyzed nearly 100,000 e-commerce orders** using PostgreSQL.
+- **Built logistics performance metrics** and deep-dived into customer behavior analysis.
+- **Applied advanced SQL techniques** including Common Table Expressions (CTEs), multi-table JOINs, data scrubbing, and composite primary keys.
+- **Generated actionable business recommendations** for marketing, logistics, and customer retention.
+
+## Technical Skills Demonstrated
+- PostgreSQL & Advanced SQL
+- Data Cleaning & Data Scrubbing
+- Data Modeling & Relational Database Design
+- Common Table Expressions (CTEs)
+- Multi-table JOINs
+- Aggregation & Mathematical Functions
+- Business Analytics & Storytelling
+
+## Dataset Overview
+**Source:** Olist Brazilian E-commerce Dataset (Kaggle)  
+**Coverage:** September 2016 – October 2018  
+
+**Volume:**
+- ~100K Orders
+- ~99K Customers
+- ~3K Sellers
+- ~33K Products
+
+**Core Tables Analyzed:**
+- `customers`
+- `orders`
+- `order_items`
+- `order_payments`
+- `order_reviews`
+- `products`
+- `sellers`
+
+---
+
+## Entity-Relationship Diagram (ERD)
+The database schema follows a relational model centered around the `orders` table.
+
+```mermaid
+erDiagram
+    customers ||--o{ orders : "places"
+    orders ||--o{ order_items : "contains"
+    orders ||--o{ order_payments : "paid via"
+    orders ||--o{ order_reviews : "receives"
+    products ||--o{ order_items : "included in"
+    sellers ||--o{ order_items : "fulfills"
+    
+    customers {
+        varchar(32) customer_id PK
+        varchar(32) customer_unique_id
+    }
+    orders {
+        varchar(32) order_id PK
+        varchar(32) customer_id FK
+        varchar(50) order_status
+    }
+    products {
+        varchar(32) product_id PK
+    }
+    sellers {
+        varchar(32) seller_id PK
+    }
+    order_items {
+        varchar(32) order_id PK, FK
+        int order_item_id PK
+        varchar(32) product_id FK
+        varchar(32) seller_id FK
+    }
+    order_payments {
+        varchar(32) order_id PK, FK
+        int payment_sequential PK
+    }
+```
+*(Note: Diagram simplified to show core Primary and Foreign Key relationships)*
 
 ---
 
 ## Phase 1: Data Understanding
-The dataset consists of 9 core tables that are highly interconnected:
-
-1. **olist_customers_dataset**: Contains customer identification and location data.
-2. **olist_orders_dataset**: Core order information (purchase timestamps, order status). Links to `customers` via `customer_id`.
-3. **olist_products_dataset**: Product catalog information.
-4. **olist_sellers_dataset**: Contains seller identification and location data.
-5. **olist_order_items_dataset**: Junction table containing itemized details for each order. Links to `orders`, `products`, and `sellers`.
-6. **olist_order_payments_dataset**: Order payment transactions.
-7. **olist_order_reviews_dataset**: Customer reviews and satisfaction scores for orders.
-8. **olist_geolocation_dataset**: Geographical coordinates mapped to zip codes.
-9. **product_category_name_translation**: Translates product categories from Portuguese to English.
-
----
+The dataset consists of 9 core tables that are highly interconnected. We mapped out the relationships between Customers, Orders, Products, Sellers, and Payments to prepare for database modeling.
 
 ## Phase 2: Data Cleaning
 In this phase, raw CSV files were imported into a staging environment for rigorous quality checks using SQL:
@@ -54,7 +120,7 @@ Conducted foundational SQL queries to establish the business's baseline metrics.
 
 ---
 
-## Phase 5: Advanced Business Analysis (Logistics)
+## Phase 5: Logistics Performance Analysis
 Deep dived into the logistics performance to evaluate operational efficiency, a critical component given Brazil's expansive geography.
 
 **Key Findings & Insights:**
@@ -64,7 +130,9 @@ Deep dived into the logistics performance to evaluate operational efficiency, a 
 
 *Code Reference: [04_logistics_analysis.sql](sql/04_logistics_analysis.sql)*
 
-## Phase 5.2: Customer Behavior Analysis
+---
+
+## Phase 6: Customer Behavior Analysis
 Analyzed purchasing patterns to evaluate customer loyalty and lifetime value.
 
 **Key Findings & Insights:**
@@ -73,3 +141,12 @@ Analyzed purchasing patterns to evaluate customer loyalty and lifetime value.
 - **Technical Implementation**: Mastered **Common Table Expressions (CTEs)** to perform multi-level aggregations and joined 3 different tables to establish accurate financial profiles per unique individual.
 
 *Code Reference: [05_customer_behavior.sql](sql/05_customer_behavior.sql)*
+
+---
+
+## 📈 Strategic Business Recommendations
+Based on the SQL analysis across all phases, the following strategic actions are recommended for Olist's executive team:
+
+1. **Maximize Q4 Marketing ROI**: Given the massive spike in November 2017 (Black Friday), the marketing team should allocate the majority of the annual acquisition budget to Q4. 
+2. **Strengthen Customer Retention**: The high proportion of one-time buyers (97%) suggests a massive missed opportunity. Olist should strengthen customer retention through loyalty programs (e.g., Free Shipping subscriptions), personalized promotions, and targeted remarketing campaigns.
+3. **Logistics Optimization**: An 8.11% late delivery rate is detrimental to the platform's reputation. Operations must review carrier performance, especially in remote Brazilian states, and adjust the Estimated Delivery Date algorithms to set more realistic customer expectations.

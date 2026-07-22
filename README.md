@@ -38,3 +38,16 @@ After cleaning, a robust relational database schema was designed in PostgreSQL t
 - **Relational Integrity**: Established Foreign Key (`FK`) relationships to connect `orders`, `customers`, `products`, and `sellers`, paving the way for complex JOIN operations.
 
 *Code Reference: [02_database_schema.sql](sql/02_database_schema.sql)*
+
+---
+
+## Phase 4: Exploratory Data Analysis (EDA)
+Conducted foundational SQL queries to establish the business's baseline metrics.
+
+**Key Findings & Insights:**
+- **System Scale**: 99,441 Customers, 3,095 Sellers, and 32,951 Products.
+- **Total Revenue**: 15,865,727 BRL (Excluding canceled orders).
+- **Average Order Value (AOV)**: ~160.56 BRL per order.
+- **Seasonality & Time Span**: The dataset spans from Sept 2016 to Oct 2018. The peak sales month was **November 2017 (7,507 orders)**, strongly correlating with Black Friday campaign impacts.
+
+*Code Reference: [03_eda.sql](sql/03_eda.sql)*

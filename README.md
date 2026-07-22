@@ -63,3 +63,13 @@ Deep dived into the logistics performance to evaluate operational efficiency, a 
 - **Data Scrubbing**: Implemented rigorous `WHERE` conditions to filter out empty strings `''` prior to timestamp casting, preventing fatal SQL execution errors and ensuring calculation accuracy.
 
 *Code Reference: [04_logistics_analysis.sql](sql/04_logistics_analysis.sql)*
+
+## Phase 5.2: Customer Behavior Analysis
+Analyzed purchasing patterns to evaluate customer loyalty and lifetime value.
+
+**Key Findings & Insights:**
+- **Customer Retention Crisis**: Out of ~93,000 unique customers, **90,557 (over 97%) made only a single purchase**. Olist operates primarily as a one-off acquisition channel rather than a destination for loyal, returning shoppers.
+- **Top Spenders**: The highest lifetime value (LTV) customer spent **13,664.08 BRL**, which is significantly higher than the average order value (~160 BRL), indicating the presence of wholesale buyers or B2B transactions.
+- **Technical Implementation**: Mastered **Common Table Expressions (CTEs)** to perform multi-level aggregations and joined 3 different tables to establish accurate financial profiles per unique individual.
+
+*Code Reference: [05_customer_behavior.sql](sql/05_customer_behavior.sql)*

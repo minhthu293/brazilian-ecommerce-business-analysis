@@ -51,3 +51,15 @@ Conducted foundational SQL queries to establish the business's baseline metrics.
 - **Seasonality & Time Span**: The dataset spans from Sept 2016 to Oct 2018. The peak sales month was **November 2017 (7,507 orders)**, strongly correlating with Black Friday campaign impacts.
 
 *Code Reference: [03_eda.sql](sql/03_eda.sql)*
+
+---
+
+## Phase 5: Advanced Business Analysis (Logistics)
+Deep dived into the logistics performance to evaluate operational efficiency, a critical component given Brazil's expansive geography.
+
+**Key Findings & Insights:**
+- **Average Delivery Time**: Calculated via timestamp extraction (`EXTRACT(DAY)` from intervals), revealing an average delivery duration of **12.1 days**.
+- **Late Delivery Rate**: Utilized subqueries and arithmetic casting to determine that **7,826 orders (8.11%)** were delivered later than the estimated date, highlighting a significant area for operational improvement.
+- **Data Scrubbing**: Implemented rigorous `WHERE` conditions to filter out empty strings `''` prior to timestamp casting, preventing fatal SQL execution errors and ensuring calculation accuracy.
+
+*Code Reference: [04_logistics_analysis.sql](sql/04_logistics_analysis.sql)*

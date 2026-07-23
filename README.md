@@ -107,6 +107,17 @@ After cleaning, a robust relational database schema was designed in PostgreSQL t
 
 ---
 
+## Phase 3.5: Data Engineering (ETL Pipeline)
+Developed an ETL (Extract, Transform, Load) script to migrate data from raw CSV staging tables into the strict production schema.
+- **Data Scrubbing on the Fly**: Utilized `NULLIF()` to dynamically convert empty strings `''` into true `NULL` values during the `INSERT` process, preventing fatal casting errors for `TIMESTAMP` and `INTEGER` columns.
+- **Referential Integrity Validation**: Employed `INNER JOIN` during the loading of the `order_items` junction table to silently filter out orphaned records (e.g., items linked to a deleted product or seller), ensuring 100% foreign key compliance.
+- **Conflict Resolution**: Implemented `ON CONFLICT DO NOTHING` to elegantly handle duplicate primary keys during bulk inserts.
+- **Query Refactoring**: Upgraded all downstream analytical queries (Phase 4, 5, 6) to query the clean production tables instead of raw staging datasets. This simplified SQL logic significantly by removing redundant type castings and empty-string filters, demonstrating a cohesive data pipeline.
+
+*Code Reference: [02b_etl_data_load.sql](sql/02b_etl_data_load.sql)*
+
+---
+
 ## Phase 4: Exploratory Data Analysis (EDA)
 Conducted foundational SQL queries to establish the business's baseline metrics.
 

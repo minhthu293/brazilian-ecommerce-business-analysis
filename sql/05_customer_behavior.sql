@@ -12,8 +12,8 @@ WITH customer_frequency AS (
     SELECT 
         c.customer_unique_id,
         COUNT(o.order_id) AS total_orders
-    FROM olist_orders_dataset o
-    JOIN olist_customers_dataset c ON o.customer_id = c.customer_id
+    FROM orders o
+    JOIN customers c ON o.customer_id = c.customer_id
     WHERE o.order_status = 'delivered'
     GROUP BY c.customer_unique_id
 )
@@ -32,8 +32,8 @@ SELECT
     c.customer_unique_id,
     SUM(p.payment_value) AS total_spent
 FROM olist_order_payments_dataset p
-JOIN olist_orders_dataset o ON p.order_id = o.order_id
-JOIN olist_customers_dataset c ON o.customer_id = c.customer_id
+JOIN orders o ON p.order_id = o.order_id
+JOIN customers c ON o.customer_id = c.customer_id
 WHERE o.order_status = 'delivered'
 GROUP BY c.customer_unique_id
 ORDER BY total_spent DESC

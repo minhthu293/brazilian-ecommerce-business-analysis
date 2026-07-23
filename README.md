@@ -177,12 +177,12 @@ To democratize the SQL findings, an interactive dashboard was developed in Power
 ### Dashboard Previews
 
 **Page 1: Executive Summary**
-![Executive Summary](reports/dashboard_page1_executive_summary.png)
+![Executive Summary](images/dashboard_page1_executive_summary.png)
 
 **Page 2: Logistics Control Tower**
-![Logistics Control Tower](reports/dashboard_page2_logistics.png)
+![Logistics Control Tower](images/dashboard_page2_logistics.png)
 
-*(The exported Power BI files (`.pbix`), PDF reports, and high-resolution images are stored in the `reports/` directory).*
+*(The exported Power BI files (`.pbix`) and PDF reports are stored in the `dashboards/` directory).*
 
 ---
 

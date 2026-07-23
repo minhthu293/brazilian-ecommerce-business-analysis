@@ -21,6 +21,15 @@ JOIN orders ON olist_order_payments_dataset.order_id = orders.order_id
 WHERE orders.order_status != 'canceled'; 
 -- Result: 15,865,727 (BRL)
 
+-- 2b. Lost Revenue (Unavailable Orders)
+-- Calculating the revenue lost because the seller did not have the item in stock (unavailable), 
+-- even though the customer had made a payment. This represents money that must be refunded.
+SELECT SUM(olist_order_payments_dataset.payment_value) AS lost_revenue
+FROM olist_order_payments_dataset
+JOIN orders ON olist_order_payments_dataset.order_id = orders.order_id
+WHERE orders.order_status = 'unavailable'; 
+-- Result: ~115,000 (BRL)
+
 -- 3. Average Order Value (AOV)
 -- Calculating the average revenue per successful order.
 SELECT SUM(olist_order_payments_dataset.payment_value) / COUNT(DISTINCT olist_order_payments_dataset.order_id) AS average_order_value

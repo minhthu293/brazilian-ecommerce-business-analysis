@@ -12,14 +12,17 @@ This project builds a robust relational database in PostgreSQL and applies advan
 - **Applied advanced SQL techniques** including Common Table Expressions (CTEs), multi-table JOINs, data scrubbing, and composite primary keys.
 - **Generated actionable business recommendations** for marketing, logistics, and customer retention.
 
-## Technical Skills Demonstrated
-- PostgreSQL & Advanced SQL
-- Data Cleaning & Data Scrubbing
-- Data Modeling & Relational Database Design
+## Skills Demonstrated
+- SQL
+- PostgreSQL
+- Relational Database Design
+- Data Cleaning
+- ETL
 - Common Table Expressions (CTEs)
 - Multi-table JOINs
-- Aggregation & Mathematical Functions
-- Business Analytics & Storytelling
+- Power BI
+- Business Analytics
+- Customer Analytics
 
 ## Dataset Overview
 **Source:** Olist Brazilian E-commerce Dataset (Kaggle)  
@@ -155,9 +158,45 @@ Analyzed purchasing patterns to evaluate customer loyalty and lifetime value.
 
 ---
 
+## Dashboard Features
+- Executive KPI Overview
+- Revenue Trend Analysis
+- Product Category Performance
+- Logistics Performance
+- Delivery Analysis by State
+- Customer Behavior Analysis
+
+## Phase 7: Interactive Dashboard (Power BI)
+To democratize the SQL findings, an interactive dashboard was developed in Power BI to provide executive stakeholders with a bird's-eye view of the business.
+- **Data Modeling**: Connected Power BI directly to the PostgreSQL database. Built a pristine **Star Schema** with 1-to-Many bidirectional and unidirectional filter flows to correctly slice metrics by dimensions (Products, Customers).
+- **DAX Measures**: Wrote advanced DAX formulas (using `CALCULATE`, `FILTER`, `SWITCH`) to accurately compute Gross Revenue, Net Revenue, Lost Revenue, and Late Delivery Rates. Handled context transition complexities (e.g., extracting Item Revenue vs Order Payments).
+- **Geospatial Analytics**: Developed a geographic map utilizing DAX location string concatenation (`SWITCH` logic) to bypass native mapping errors, precisely plotting the Late Delivery Rate across all 27 Brazilian states.
+- **Technical Nuance (SQL vs DAX)**: Documented and reconciled a calculation discrepancy in Average Delivery Days. PostgreSQL's `EXTRACT(DAY FROM interval)` calculates full 24-hour periods (resulting in 12.09 days), whereas Power BI's `DATEDIFF(..., DAY)` counts midnight boundary crossings (resulting in 12.50 days). Both metrics are valid within their respective contexts.
+- **Visual Storytelling**: Designed a 2-page report (Executive Summary & Logistics Control Tower) utilizing Custom Themes, Scatter Charts, and Top-N Donut Charts to drive immediate business action.
+
+### Dashboard Previews
+
+**Page 1: Executive Summary**
+![Executive Summary](reports/dashboard_page1_executive_summary.png)
+
+**Page 2: Logistics Control Tower**
+![Logistics Control Tower](reports/dashboard_page2_logistics.png)
+
+*(The exported Power BI files (`.pbix`), PDF reports, and high-resolution images are stored in the `reports/` directory).*
+
+---
+
 ## 📈 Strategic Business Recommendations
 Based on the SQL analysis across all phases, the following strategic actions are recommended for Olist's executive team:
 
 1. **Maximize Q4 Marketing ROI**: Given the massive spike in November 2017 (Black Friday), the marketing team should allocate the majority of the annual acquisition budget to Q4. 
 2. **Strengthen Customer Retention**: The high proportion of one-time buyers (97%) suggests a massive missed opportunity. Olist should strengthen customer retention through loyalty programs (e.g., Free Shipping subscriptions), personalized promotions, and targeted remarketing campaigns.
 3. **Logistics Optimization**: An 8.11% late delivery rate is detrimental to the platform's reputation. Operations must review carrier performance, especially in remote Brazilian states, and adjust the Estimated Delivery Date algorithms to set more realistic customer expectations.
+
+---
+
+## Future Improvements
+- Customer Segmentation (RFM)
+- Cohort Analysis
+- Customer Lifetime Value Prediction
+- Sales Forecasting

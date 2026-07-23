@@ -26,7 +26,7 @@ This project builds a robust relational database in PostgreSQL and applies advan
 
 ## Dataset Overview
 **Source:** Olist Brazilian E-commerce Dataset (Kaggle)  
-**Coverage:** September 2016 – October 2018  
+**Coverage:** September 2016 - October 2018  
 
 **Volume:**
 - ~100K Orders
@@ -96,7 +96,7 @@ In this phase, raw CSV files were imported into a staging environment for rigoro
 - **Duplicate Checks**: Validated the strict uniqueness of Primary Keys (e.g., `order_id`).
 - **Data Inconsistency**: Analyzed the distribution of `order_status` to ensure only valid, completed transactions are used for downstream financial calculations.
 
-*Code Reference: [01_data_cleaning.sql](sql/01_data_cleaning.sql)*
+*Code Reference: [02_data_cleaning.sql](sql/02_data_cleaning.sql)*
 
 ---
 
@@ -106,7 +106,7 @@ After cleaning, a robust relational database schema was designed in PostgreSQL t
 - **Constraint Enforcement**: Defined Primary Keys for all tables. For junction tables like `order_items`, implemented a **Composite Primary Key** (`order_id`, `order_item_id`) to prevent duplicate entry errors.
 - **Relational Integrity**: Established Foreign Key (`FK`) relationships to connect `orders`, `customers`, `products`, and `sellers`, paving the way for complex JOIN operations.
 
-*Code Reference: [02_database_schema.sql](sql/02_database_schema.sql)*
+*Code Reference: [03_database_schema.sql](sql/03_database_schema.sql)*
 
 ---
 
@@ -117,7 +117,7 @@ Developed an ETL (Extract, Transform, Load) script to migrate data from raw CSV 
 - **Conflict Resolution**: Implemented `ON CONFLICT DO NOTHING` to elegantly handle duplicate primary keys during bulk inserts.
 - **Query Refactoring**: Upgraded all downstream analytical queries (Phase 4, 5, 6) to query the clean production tables instead of raw staging datasets. This simplified SQL logic significantly by removing redundant type castings and empty-string filters, demonstrating a cohesive data pipeline.
 
-*Code Reference: [02b_etl_data_load.sql](sql/02b_etl_data_load.sql)*
+*Code Reference: [03b_etl_data_load.sql](sql/03b_etl_data_load.sql)*
 
 ---
 
@@ -130,7 +130,7 @@ Conducted foundational SQL queries to establish the business's baseline metrics.
 - **Average Order Value (AOV)**: ~160.56 BRL per order.
 - **Seasonality & Time Span**: The dataset spans from Sept 2016 to Oct 2018. The peak sales month was **November 2017 (7,507 orders)**, strongly correlating with Black Friday campaign impacts.
 
-*Code Reference: [03_eda.sql](sql/03_eda.sql)*
+*Code Reference: [04_eda.sql](sql/04_eda.sql)*
 
 ---
 
@@ -142,7 +142,7 @@ Deep dived into the logistics performance to evaluate operational efficiency, a 
 - **Late Delivery Rate**: Utilized subqueries and arithmetic casting to determine that **7,826 orders (8.11%)** were delivered later than the estimated date, highlighting a significant area for operational improvement.
 - **Data Scrubbing**: Implemented rigorous `WHERE` conditions to filter out empty strings `''` prior to timestamp casting, preventing fatal SQL execution errors and ensuring calculation accuracy.
 
-*Code Reference: [04_logistics_analysis.sql](sql/04_logistics_analysis.sql)*
+*Code Reference: [05_logistics_analysis.sql](sql/05_logistics_analysis.sql)*
 
 ---
 
@@ -154,7 +154,7 @@ Analyzed purchasing patterns to evaluate customer loyalty and lifetime value.
 - **Top Spenders**: The highest lifetime value (LTV) customer spent **13,664.08 BRL**, which is significantly higher than the average order value (~160 BRL), indicating the presence of wholesale buyers or B2B transactions.
 - **Technical Implementation**: Mastered **Common Table Expressions (CTEs)** to perform multi-level aggregations and joined 3 different tables to establish accurate financial profiles per unique individual.
 
-*Code Reference: [05_customer_behavior.sql](sql/05_customer_behavior.sql)*
+*Code Reference: [06_customer_behavior.sql](sql/06_customer_behavior.sql)*
 
 ---
 
